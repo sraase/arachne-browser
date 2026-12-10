@@ -201,6 +201,8 @@ int atcp_recv(void *handle, char *buf, size_t len)
 
 			if (errno == EAGAIN || errno == EWOULDBLOCK)
 				return 0; // no data
+
+			return -1; // error
 		}
 		return (int)ret;
 	}
