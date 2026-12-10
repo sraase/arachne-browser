@@ -253,8 +253,8 @@ static volatile uint32_t atcp_resolve_result;
 
 static void *atcp_resolve_thread(void *arg)
 {
-	const char *hostname = (const char *)arg;
-	struct hostent *he = gethostbyname(hostname);
+	char *hostname = strdup((const char *)arg);
+	struct hostent *he = hostname ? gethostbyname(hostname) : NULL;
 	if (!he || !he->h_addr_list[0]) {
 		atcp_resolve_result = 0;
 		atcp_resolve_valid  = 1;
@@ -262,6 +262,7 @@ static void *atcp_resolve_thread(void *arg)
 		atcp_resolve_result = *(uint32_t*)he->h_addr_list[0];
 		atcp_resolve_valid  = 1;
 	}
+	free(hostname);
 	return NULL;
 }
 #endif
@@ -275,12 +276,13 @@ int atcp_resolve(const char *hostname, uint32_t *ip)
 	atcp_resolve_valid = 0;
 	if (pthread_create(&thread, NULL, atcp_resolve_thread, (void *)hostname))
 		return -1;
+	pthread_detach(thread);
 
+	// wait for resolver
 	while (!atcp_resolve_valid) {
-		if (TcpIdleFunc(NULL)) {
-			pthread_cancel(thread);
+		if (TcpIdleFunc(NULL))
 			return -1;
-		}
+		usleep(10000);
 	}
 
 	if (atcp_resolve_result) {
