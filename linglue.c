@@ -701,9 +701,9 @@ void x_bar(int xz, int yz, int xk, int yk)
     unsigned short *dst = surface->pixels;
     unsigned int pitch = surface->pitch;
     unsigned short c = get_color(xg_fillc);
-    for (int y = yz; y < yk; y++) {
-        for (int x = xz; x < xk; x++) {
-            if (x <= SVGAx && y <= SVGAy) {
+    for (int y = min(yk, yz); y <= max(yk, yz); y++) {
+        for (int x = min(xk, xz); x <= max(xk, xz); x++) {
+            if (x >= 0 && y >= 0 && x <= SVGAx && y <= SVGAy) {
                 dst[y * pitch/2 + x] = c;
             }
         }
