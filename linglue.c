@@ -766,9 +766,11 @@ void x_getimg(int x1, int y1, int x2, int y2, char *bitmap)
     unsigned short *src = surface->pixels;
     unsigned int pitch = surface->pitch;
     unsigned short *dst = (unsigned short *)&bitmap[2 * sizeof(short int)];
-    for (int y = 0; y < h; y++) {
-        for (int x = 0; x < w; x++) {
-            dst[y * w + x] = src[(y + y1) * pitch/2 + (x + x1)];
+    for (int y = y1; y <= y2; y++) {
+        for (int x = x1; x <= x2; x++) {
+            if (x >= 0 && y >= 0 && x <= SVGAx && y <= SVGAy) {
+                dst[(y - y1) * w + (x - x1)] = src[y * pitch/2 + x];
+            }
         }
     }
 #endif
@@ -790,10 +792,10 @@ void x_putimg(int xz,int yz, char *bitmap, int op)
     unsigned short *src = (unsigned short *)&bitmap[2 * sizeof(short int)];
     unsigned short *dst = surface->pixels;
     unsigned int pitch = surface->pitch;
-    for (int y = 0; y < h; y++) {
-        for (int x = 0; x < w; x++) {
-            if ((x + xz) <= SVGAx && (y + yz) <= SVGAy) {
-                dst[(y + yz) * pitch/2 + (x + xz)] = src[y * w + x];
+    for (int y = yz; y < yz + h; y++) {
+        for (int x = xz; x < xz + w; x++) {
+            if (x >= 0 && y >= 0 && x <= SVGAx && y <= SVGAy) {
+                dst[y * pitch/2 + x] = src[(y - yz) * w + (x - xz)];
             }
         }
     }
