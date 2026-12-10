@@ -309,8 +309,8 @@ static void do_events(int timeout)
             break;
 
         case SDL_MOUSEMOTION:
-            mouse_state[0]  = ev.button.x;
-            mouse_state[1]  = ev.button.y;
+            mouse_state[0]  = ev.motion.x;
+            mouse_state[1]  = ev.motion.y;
             mouse_state[2]  = get_button_mask(ev.motion.state);
             break;
 
