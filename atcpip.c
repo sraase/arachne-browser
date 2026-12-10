@@ -76,8 +76,9 @@ int atcp_open(void *handle, const uint32_t *ip, uint16_t port)
 		tv.tv_sec  = 0;
 		tv.tv_usec = 10000;
 		if (select(sockfd + 1, NULL, &writefds, NULL, &tv) < 0) {
-			if (errno != EINTR)
-				goto sock_err;
+			if (errno == EINTR)
+				continue;
+			goto sock_err;
 		}
 
 		if (FD_ISSET(sockfd, &writefds))
