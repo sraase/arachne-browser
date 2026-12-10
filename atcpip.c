@@ -143,9 +143,21 @@ int atcp_send(void *handle, const char *buf, size_t len)
 #ifdef POSIX
 	int sockfd = *(int *)handle;
 	while (len) {
-		ssize_t l = send(sockfd, buf, len, 0);
-		if (l < 0)
+		ssize_t l = send(sockfd, buf, len, MSG_NOSIGNAL);
+		if (l < 0) {
+			if (errno == EINTR)
+				continue;
+
+			if (errno == EAGAIN || errno == EWOULDBLOCK) {
+				// send buffer full, try again later
+				if (TcpIdleFunc(NULL))
+					return -1;
+				usleep(10000);
+				continue;
+			}
+
 			return -1;
+		}
 
 		buf += l;
 		len -= l;
