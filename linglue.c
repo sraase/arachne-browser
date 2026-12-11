@@ -732,6 +732,43 @@ void x_rect(int xz, int yz, int xk, int yk)
 #endif
 }
 
+void x_circle(int x1, int y1, int r)
+{
+#ifndef TXTDEBUG
+    int x = 0, y = r, p = 1 - r;
+
+    if (r >= 0) {
+        while (x <= y) {
+            if (xg_flag & 0x0004) {
+                // filled circle
+                x_bar(x1 - x, y1 + y, x1 + x, y1 + y);
+                x_bar(x1 - x, y1 - y, x1 + x, y1 - y);
+                x_bar(x1 - y, y1 + x, x1 + y, y1 + x);
+                x_bar(x1 - y, y1 - x, x1 + y, y1 - x);
+            } else {
+                // outline only
+                x_line(x1 + x, y1 + y, x1 + x, y1 + y);
+                x_line(x1 - x, y1 + y, x1 - x, y1 + y);
+                x_line(x1 + x, y1 - y, x1 + x, y1 - y);
+                x_line(x1 - x, y1 - y, x1 - x, y1 - y);
+                x_line(x1 + y, y1 + x, x1 + y, y1 + x);
+                x_line(x1 - y, y1 + x, x1 - y, y1 + x);
+                x_line(x1 + y, y1 - x, x1 + y, y1 - x);
+                x_line(x1 - y, y1 - x, x1 - y, y1 - x);
+            }
+
+            if (p < 0) {
+                p += 2 * x + 3;
+            } else {
+                p += 2 * (x - y) + 5;
+                y--;
+            }
+            x++;
+        }
+    }
+#endif
+}
+
 void x_setfill(int vypln, int color)
 {
  // set fill color - first arg is dummy
