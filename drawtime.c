@@ -152,12 +152,9 @@ void clock_and_timer(char *wait) //kresleni casu a screensaver
     
     //mazani stopy
     x_setcolor(0);
-#ifndef LINUX    
     if(*value=='C')
      x_circle(xtr[j][trackcnt[j]],ytr[j][trackcnt[j]],xt2[j][trackcnt[j]]);
-    else
-#endif    
-    if(*value=='R')
+    else if(*value=='R')
      x_rect(xtr[j][trackcnt[j]],ytr[j][trackcnt[j]],xt2[j][trackcnt[j]],yt2[j][trackcnt[j]]);
     else
      x_line(xtr[j][trackcnt[j]],ytr[j][trackcnt[j]],xt2[j][trackcnt[j]],yt2[j][trackcnt[j]]);
@@ -170,12 +167,9 @@ void clock_and_timer(char *wait) //kresleni casu a screensaver
 
     //kresleni nove cary
     x_setcolor(col[j]);
-#ifndef LINUX
     if(*value=='C')
      x_circle(xx[j],yy[j],x2[j]);
-    else 
-#endif
-    if(*value=='R')
+    else if(*value=='R')
      x_rect(xx[j],yy[j],x2[j],y2[j]);
     else
      x_line(xx[j],yy[j],x2[j],y2[j]);
