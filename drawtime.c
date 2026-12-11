@@ -65,17 +65,8 @@ void clock_and_timer(char *wait) //kresleni casu a screensaver
    //----------------------------screensaver
    mouseoff();
    x_cleardev();
-#ifdef LINUX
 
-#define RND(X) (random()*X)
-
-   srandom(time(NULL));
-#else
-
-#define RND(X) random(X)
-
-   randomize();
-#endif
+   rand_init();
 
    if (config_get_int("ScreenSaverColors", 0) == 1)
     barva=barva1;
@@ -91,30 +82,30 @@ void clock_and_timer(char *wait) //kresleni casu a screensaver
    j=0;
    while(j<cerfs) //deklarace car
    {
-    xx[j]=100+RND(fullscr[2]-200);
-    yy[j]=100+RND(fullscr[3]-200);
+    xx[j]=100+rand_get(fullscr[2]-200);
+    yy[j]=100+rand_get(fullscr[3]-200);
 
     if(*value=='C')
-     x2[j]=10+RND(fullscr[3]/3);
+     x2[j]=10+rand_get(fullscr[3]/3);
     else
     {
-     x2[j]=120+RND(fullscr[2]-240);
-     y2[j]=120+RND(fullscr[3]-240);
+     x2[j]=120+rand_get(fullscr[2]-240);
+     y2[j]=120+rand_get(fullscr[3]-240);
     }
 
     if(*value=='R')
-     {xs[j]=RND(2);if(xs[j]==0)xs[j]=-1;}
+     {xs[j]=rand_get(2);if(xs[j]==0)xs[j]=-1;}
     else
-     {xs[j]=RND(3);if(xs[j]==2)xs[j]=-1;}
-    ys[j]=RND(2);if(ys[j]==0)ys[j]=-1;
+     {xs[j]=rand_get(3);if(xs[j]==2)xs[j]=-1;}
+    ys[j]=rand_get(2);if(ys[j]==0)ys[j]=-1;
 
-    xs2[j]=RND(2);if(xs2[j]==0)xs2[j]=-1;
+    xs2[j]=rand_get(2);if(xs2[j]==0)xs2[j]=-1;
     if(*value=='R')
-     {ys2[j]=RND(2);if(ys2[j]==0)ys2[j]=-1;}
+     {ys2[j]=rand_get(2);if(ys2[j]==0)ys2[j]=-1;}
     else
-     {ys2[j]=RND(3);if(ys2[j]==2)ys2[j]=-1;}
-    col[j]=barva[RND(6)];
-    pom=RND(MAX_TRACK-10)+10;
+     {ys2[j]=rand_get(3);if(ys2[j]==2)ys2[j]=-1;}
+    col[j]=barva[rand_get(6)];
+    pom=rand_get(MAX_TRACK-10)+10;
     tracklen[j]=pom;
     trackcnt[j]=1; //odsud se bude cist
     trackbuf[j]=0; //sem se bude zapisovat

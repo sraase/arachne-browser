@@ -543,6 +543,18 @@ void tempinit(char *path)
 	strcpy(path, userpath);
 }
 
+void rand_init(void)
+{
+	// initialize random number generator
+	srand(time(NULL));
+}
+
+int rand_get(int num)
+{
+	// return random number 0 .. (num-1)
+	return rand() % num;
+}
+
 //---------------------------------------------------------------------------
 //X_LOPIF bindings:
 //---------------------------------------------------------------------------

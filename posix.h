@@ -28,6 +28,9 @@
 #include <string.h>
 #include <math.h>
 
+#define rand_init() randomize()
+#define rand_get(X) random(X)
+
 #ifdef __BORLANDC__
 /* define some C99 fixed width integer types,
    because Borland C++ 3.1 lacks stdint.h */
@@ -75,6 +78,9 @@ int bioskey(int cmd); /* in linglue.c */
 void bioskey_init(void); /* in linglue.c */
 void bioskey_close(void); /* in linglue.c */
 int kbhit(void); /* in linglue.c */
+
+void rand_init(void); /* in linglue.c */
+int rand_get(int num); /* in linglue.c */
 
 #define min(a,b) (((a) < (b)) ? (a) : (b))
 #define max(a,b) (((a) > (b)) ? (a) : (b))
