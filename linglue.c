@@ -659,7 +659,7 @@ void x_line(int x1, int y1, int x2, int y2 )
     int sy = y1 < y2 ? 1 : -1;
     int e  = dx + dy;
     while (1) {
-        if (x1 <= SVGAx && y1 <= SVGAy)
+        if (x1 >= 0 && y1 >= 0 && x1 <= SVGAx && y1 <= SVGAy)
             dst[y1 * pitch/2 + x1] = sdlcolor;
         if (x1 == x2 && y1 == y2)
             break;
